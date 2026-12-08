@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f6ea">
+  <title>みんなの服事情、のぞき見。</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kurenaido&family=Yomogi&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <section class="screen active" id="screen-1" aria-labelledby="title">
+      <div class="paper-doodle" aria-hidden="true">✳</div>
+      <svg class="closet-illustration" viewBox="0 0 420 132" role="img" aria-label="クローゼットのハンガーに並んでかかった服のイラスト">
+        <path class="closet-rail" d="M22 22 H398"/>
+        <path class="hanger" d="M77 22 Q77 11 85 13 Q91 15 85 21 L65 37 L104 37"/>
+        <path class="garment garment-one" d="M65 37 L49 48 L58 59 L64 55 L64 113 Q84 120 105 113 L105 55 L111 59 L121 48 L104 37 L94 43 L75 43 Z"/>
+        <path class="hanger" d="M155 22 Q155 11 163 13 Q169 15 163 21 L143 37 L182 37"/>
+        <path class="garment garment-two" d="M143 37 L129 47 L137 58 L143 54 L143 113 Q163 120 184 113 L184 54 L190 58 L198 47 L182 37 L172 43 L153 43 Z"/>
+        <path class="hanger" d="M235 22 Q235 11 243 13 Q249 15 243 21 L223 37 L262 37"/>
+        <path class="garment garment-three" d="M223 37 L207 49 L216 60 L222 55 L222 113 Q242 120 263 113 L263 55 L269 60 L279 49 L262 37 L252 43 L233 43 Z"/>
+        <path class="hanger" d="M315 22 Q315 11 323 13 Q329 15 323 21 L303 37 L342 37"/>
+        <path class="garment garment-four" d="M303 37 L289 48 L297 59 L303 55 L303 113 Q323 120 344 113 L344 55 L350 59 L360 48 L342 37 L332 43 L313 43 Z"/>
+        <path class="closet-base" d="M35 123 Q210 128 385 123"/>
+      </svg>
+      <p class="eyebrow">CLOSET DIARY · みんなの服のこと</p>
+      <h1 id="title">みんなの服事情、<br>のぞき見。</h1>
+      <p class="lead">買って、着て、手放して。<br>あなたの服のこと、ちょっと教えてください。</p>
+      <button class="button primary" id="start">ファッションライフ楽しんでる人、ここ押して!</button>
+    </section>
+
+    <section class="screen" id="screen-2" aria-labelledby="questions-title" aria-hidden="true">
+      <button class="back-arrow" type="button" data-back-to="0" aria-label="トップに戻る">←</button>
+      <div class="form-wrap">
+        <p class="eyebrow">YOUR CLOSET · 01—04</p>
+        <h2 id="questions-title">服のこと、教えて!</h2>
+        <form id="answers-form">
+          <label class="question"><span class="number">①</span><span>いつもどこで服をゲットする?</span><textarea name="q1" maxlength="100" placeholder="入力…"></textarea></label>
+          <label class="question"><span class="number">②</span><span>何を基準に買う・着る服を選ぶ?</span><textarea name="q2" maxlength="100" placeholder="入力…"></textarea></label>
+          <label class="question"><span class="number">③</span><span>持っている服の中で、実際に着るのは何割くらい?</span><textarea name="q3" maxlength="100" placeholder="入力…"></textarea></label>
+          <label class="question"><span class="number">④</span><span>服を手放す時はどんな方法を使う?</span><textarea name="q4" maxlength="100" placeholder="入力…"></textarea></label>
+          <button class="button primary" type="submit">次へ <span aria-hidden="true">→</span></button>
+        </form>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-3" aria-labelledby="photo-title" aria-hidden="true">
+      <button class="back-arrow" type="button" data-back-to="1" aria-label="質問に戻る">←</button>
+      <div class="photo-step">
+        <p class="eyebrow">YOUR CLOSET · 05</p>
+        <h2 id="photo-title"><span class="number">⑤</span> 自分のクローゼット見せて!</h2>
+        <p class="optional">写真は任意です。載せなくても大丈夫。</p>
+        <label class="upload-box" for="photo-input"><span class="camera" aria-hidden="true">📷</span><span class="upload-copy">タップして写真を選ぶ</span><img id="photo-preview" alt="選択したクローゼット写真のプレビュー"></label>
+        <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+        <div class="consent" id="consent-box" hidden>
+          <p>写真はこのサイトで公開されます(私が確認してから表示されます)。<br>顔、名前、住所、郵便物、窓の外の景色などが写っていないか確認してください。<br>他の人が写っている写真は使わないでください。</p>
+          <label><input type="checkbox" id="photo-consent"> 上の内容を確認し、公開に同意します</label>
+        </div>
+        <p class="error-message" id="photo-error" role="status"></p>
+        <div class="photo-actions"><button class="button text-button" id="skip-photo" type="button">写真は載せたくない</button><button class="button primary" id="finish" type="button">完了 <span aria-hidden="true">→</span></button></div>
+      </div>
+    </section>
+
+    <section class="screen result-screen" id="screen-4" aria-labelledby="result-title" aria-hidden="true">
+      <button class="back-arrow" type="button" data-back-to="2" aria-label="写真の選択に戻る">←</button>
+      <div class="result-wrap">
+        <p class="eyebrow">A LITTLE WALK THROUGH YOUR CLOSET</p>
+        <h2 id="result-title">結果</h2>
+        <div class="road-scene" id="road-scene">
+          <div class="road"></div>
+          <div class="answer-bubbles" id="answer-bubbles"></div>
+          <div class="walker" id="walker"><img src="walker.svg" alt="歩く人のイラスト"></div>
+        </div>
+        <button class="button replay" id="replay" type="button">↻ もう一度見る</button>
+        <div class="scroll-prompt"><strong>みんなの結果も見よう!</strong></div>
+      </div>
+    </section>
+
+    <section class="community-section" id="screen-5" aria-labelledby="community-title">
+      <div class="community-wrap">
+        <p class="eyebrow">COMMUNITY CLOSET</p>
+        <h2 id="community-title">みんなの結果も見よう!</h2>
+        <p class="community-intro">それぞれのクローゼット、それぞれの服とのつきあい方。</p>
+        <div class="community-cards" id="community-cards" aria-live="polite"></div>
+      </div>
+      <div class="community-walk-overlay" id="community-walk-overlay" role="dialog" aria-modal="true" aria-label="みんなの回答" hidden>
+        <div class="community-walk-panel">
+          <button class="walk-close" id="walk-close" type="button" aria-label="閉じる">×</button>
+          <p class="eyebrow">A LITTLE WALK THROUGH THEIR CLOSET</p>
+          <h2>みんなの回答</h2>
+          <div class="road-scene community-road-scene">
+            <div class="road"></div>
+            <div class="answer-bubbles" id="community-answer-bubbles"></div>
+            <div class="walker walking" id="community-walker" aria-hidden="true">
+              <svg viewBox="0 0 100 170" fill="none" stroke="#4d5048" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="53" cy="18" r="12" fill="#f9f6ea"/>
+                <path d="M49 31 Q39 49 44 70 L61 73 Q68 52 59 31 Z" fill="var(--walker-shirt, #c4c6b4)"/>
+                <path d="M45 43 L27 62 L18 57"/><path d="M59 42 L75 57 L83 50"/>
+                <path d="M46 70 L43 99"/><path d="M59 72 L63 100"/>
+                <g class="leg leg-a"><path d="M43 98 L31 124 L22 151"/><path d="M22 151 L10 155"/></g>
+                <g class="leg leg-b"><path d="M63 99 L73 124 L83 147"/><path d="M83 147 L95 151"/></g>
+              </svg>
+            </div>
+          </div>
+          <button class="button replay" id="community-replay" type="button">↻ もう一度見る</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
